@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tucán Petshop — Super de Mascotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amarillo: #FFCE00;
+      --azul: #0055A4;
+      --rojo: #E6332A;
+      --negro: #0e0e0e;
+      --negro2: #161616;
+      --negro3: #1e1e1e;
+      --blanco: #ffffff;
+      --text-muted: rgba(255,255,255,0.45);
+      --text-mid: rgba(255,255,255,0.65);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 68px;
+      background: rgba(14,14,14,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: var(--blanco);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--amarillo); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+    .nav-cta {
+      background: var(--amarillo);
+      color: var(--negro);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-cta:hover { transform: scale(1.04); box-shadow: 0 6px 24px rgba(255,206,0,0.35); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* big decorative circles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,206,0,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 950px; height: 950px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,206,0,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,206,0,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(230,51,42,0.15);
+      border: 1px solid rgba(230,51,42,0.3);
+      color: #ff7a74;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 999px;
+      margin-bottom: 36px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .hero-logo-wrap {
+      margin-bottom: 36px;
+      animation: popIn 0.8s cubic-bezier(.34,1.56,.64,1) 0.1s both;
+    }
+    .hero-logo-wrap svg {
+      width: 140px; height: 140px;
+      filter: drop-shadow(0 10px 40px rgba(255,206,0,0.25));
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(52px, 11vw, 110px);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -4px;
+      animation: fadeUp 0.7s ease 0.25s both;
+      position: relative;
+    }
+    .hero-title .t-tu { color: var(--blanco); }
+    .hero-title .t-can { color: var(--amarillo); }
+    .hero-title .t-sub {
+      display: block;
+      font-size: clamp(18px, 3vw, 32px);
+      letter-spacing: 6px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-mid);
+      max-width: 500px;
+      line-height: 1.7;
+      margin: 28px auto 0;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 44px;
+      animation: fadeUp 0.7s ease 0.55s both;
+    }
+
+    .btn-yellow {
+      background: var(--amarillo);
+      color: var(--negro);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 999px;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-yellow:hover { transform: scale(1.04); box-shadow: 0 8px 32px rgba(255,206,0,0.4); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--blanco); transform: scale(1.04); }
+
+    .hero-stats {
+      display: flex; gap: 48px; flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 64px;
+      animation: fadeUp 0.7s ease 0.7s both;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      color: var(--amarillo);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px; height: 40px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--amarillo);
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+      align-items: center;
+    }
+    .ticker-item {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--negro);
+      white-space: nowrap;
+      padding: 0 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .ticker-sep {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rojo);
+      flex-shrink: 0;
+    }
+
+    /* ─── SECTION BASE ─── */
+    .section-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 16px;
+    }
+    .section-h {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 5.5vw, 60px);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: var(--blanco);
+      margin-bottom: 20px;
+    }
+    .section-p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-bg { background: var(--negro); }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .feat-card {
+      background: var(--negro2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .feat-card:hover { transform: translateY(-5px); }
+    .feat-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      border-radius: 22px 22px 0 0;
+    }
+    .feat-card.y::after { background: var(--amarillo); }
+    .feat-card.y:hover { border-color: rgba(255,206,0,0.25); }
+    .feat-card.r::after { background: var(--rojo); }
+    .feat-card.r:hover { border-color: rgba(230,51,42,0.25); }
+    .feat-card.b::after { background: var(--azul); }
+    .feat-card.b:hover { border-color: rgba(0,85,164,0.35); }
+
+    .feat-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .feat-icon.y { background: rgba(255,206,0,0.1); }
+    .feat-icon.r { background: rgba(230,51,42,0.1); }
+    .feat-icon.b { background: rgba(0,85,164,0.15); }
+
+    .feat-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blanco);
+      margin-bottom: 10px;
+    }
+    .feat-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── SUCURSALES ─── */
+    .suc-bg { background: var(--negro2); }
+
+    .suc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .suc-card {
+      background: var(--negro);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s;
+    }
+    .suc-card:hover { transform: translateY(-6px); }
+    .suc-number {
+      position: absolute;
+      top: 16px; right: 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 100px;
+      line-height: 1;
+      color: rgba(255,206,0,0.05);
+      letter-spacing: -6px;
+      pointer-events: none;
+    }
+    .suc-chip {
+      display: inline-block;
+      background: rgba(255,206,0,0.1);
+      color: var(--amarillo);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .suc-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      text-transform: uppercase;
+      color: var(--blanco);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .suc-addr {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .suc-features { display: flex; flex-direction: column; gap: 10px; }
+    .suc-feat-row {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+    .suc-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      flex-shrink: 0;
+    }
+
+    /* ─── ROLES ─── */
+    .roles-bg { background: var(--negro); }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .role-card {
+      background: var(--negro2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .role-card:hover { transform: translateY(-4px); border-color: rgba(230,51,42,0.3); }
+    .role-icon { font-size: 40px; margin-bottom: 18px; display: block; }
+    .role-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blanco);
+      margin-bottom: 10px;
+    }
+    .role-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── STACK ─── */
+    .stack-bg {
+      background: var(--azul);
+      padding: 80px 40px;
+    }
+    .stack-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stack-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+    .stack-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 4.5vw, 48px);
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      color: var(--blanco);
+      margin-bottom: 10px;
+    }
+    .stack-desc { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 44px; }
+    .stack-pills {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center;
+    }
+    .stack-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+    .stack-pill:hover { background: rgba(255,255,255,0.18); }
+
+    /* ─── PRICING / PROPOSAL ─── */
+    .proposal-bg { background: var(--negro2); }
+
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .prop-card {
+      background: var(--negro);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 30px;
+      transition: transform 0.22s;
+    }
+    .prop-card:hover { transform: translateY(-5px); }
+    .prop-card.featured {
+      border-color: var(--amarillo);
+      position: relative;
+    }
+    .prop-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--amarillo);
+      color: var(--negro);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .prop-phase {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .prop-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      text-transform: uppercase;
+      color: var(--blanco);
+      margin-bottom: 20px;
+    }
+    .prop-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .prop-items li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.5;
+    }
+    .prop-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(255,206,0,0.1);
+      color: var(--amarillo);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      margin-top: 1px;
+    }
+
+    /* ─── CTA FINAL ─── */
+    .cta-bg {
+      background: var(--negro);
+      padding: 120px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,206,0,0.06) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 7vw, 80px);
+      text-transform: uppercase;
+      letter-spacing: -3px;
+      line-height: 0.92;
+      color: var(--blanco);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .cta-title .highlight { color: var(--amarillo); }
+    .cta-sub {
+      font-size: 17px;
+      color: var(--text-mid);
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 44px 40px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: var(--blanco);
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--amarillo); }
+    .footer-slogan {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .footer-links {
+      display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--blanco); }
+    .footer-copy {
+      margin-top: 28px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.65); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section-wrap { padding: 70px 20px; }
+      .hero-stats { gap: 24px; }
+      .stat-divider { display: none; }
+      .stack-bg { padding: 70px 20px; }
+      .cta-bg { padding: 80px 20px; }
+      footer { padding: 44px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#"><span>TU</span>CAN</a>
+    <ul class="nav-links">
+      <li><a href="#features">Funciones</a></li>
+      <li><a href="#sucursales">Sucursales</a></li>
+      <li><a href="#roles">Roles</a></li>
+      <li><a href="#propuesta">Propuesta</a></li>
+    </ul>
+    <a class="nav-cta" href="#propuesta">Empezar</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+
+    <span class="hero-badge">Sistema de gestión integral · 3 sucursales</span>
+
+    <div class="hero-logo-wrap">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="95" fill="#E6332A"/>
+        <circle cx="100" cy="100" r="78" fill="white"/>
+        <ellipse cx="100" cy="75" rx="32" ry="28" fill="white" stroke="#111" stroke-width="4"/>
+        <circle cx="86" cy="68" r="10" fill="#111"/>
+        <circle cx="114" cy="68" r="10" fill="white" stroke="#111" stroke-width="2"/>
+        <circle cx="86" cy="68" r="4" fill="white"/>
+        <circle cx="117" cy="68" r="4" fill="#111"/>
+        <rect x="94" y="84" width="12" height="14" rx="4" fill="#111"/>
+        <path d="M94 98 Q100 105 106 98" fill="none" stroke="#111" stroke-width="2"/>
+        <text x="56" y="146" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#111">TU</text>
+        <text x="104" y="146" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#E6332A">CAN</text>
+        <path d="M62 157 Q100 164 138 157" fill="none" stroke="#111" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="t-tu">TU</span><span class="t-can">CAN</span>
+      <span class="t-sub">Super de Mascotas</span>
+    </h1>
+
+    <p class="hero-desc">E-commerce online + Admin Panel completo para las 3 sucursales. POS, delivery, stock independiente y mucho más.</p>
+
+    <div class="hero-btns">
+      <a class="btn-yellow" href="#features">Ver funcionalidades</a>
+      <a class="btn-ghost" href="#sucursales">Las 3 sucursales</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Sucursales</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Roles de usuario</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Sistema unificado</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Escalabilidad</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-sep"></span>E-commerce online</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>POS por caja</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Stock por sucursal</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Panel de delivery</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Cierre de caja</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Roles de usuario</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Historial de ventas</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Clientes registrados</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Gestión de productos</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Reportes diarios</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-sep"></span>E-commerce online</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>POS por caja</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Stock por sucursal</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Panel de delivery</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Cierre de caja</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Roles de usuario</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Historial de ventas</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Clientes registrados</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Gestión de productos</div>
+      <div class="ticker-item"><span class="ticker-sep"></span>Reportes diarios</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features-bg" id="features">
+    <div class="section-wrap">
+      <p class="section-eyebrow reveal">Funcionalidades</p>
+      <h2 class="section-h reveal">Todo lo que<br>Tucán necesita</h2>
+      <p class="section-p reveal">Un sistema hecho a medida para el ritmo de un petshop con múltiples locales. Sin limitaciones, sin soluciones genéricas.</p>
+
+      <div class="feat-grid">
+        <div class="feat-card y reveal">
+          <div class="feat-icon y">🛒</div>
+          <div class="feat-title">Tienda Online</div>
+          <div class="feat-desc">Catálogo completo con categorías, fotos, precios y carrito de compras. Los pedidos llegan directo al panel del local asignado.</div>
+        </div>
+        <div class="feat-card r reveal">
+          <div class="feat-icon r">🏪</div>
+          <div class="feat-title">POS por Caja</div>
+          <div class="feat-desc">Punto de venta táctil para cada sucursal. Búsqueda rápida de clientes, múltiples métodos de pago y emisión de tickets.</div>
+        </div>
+        <div class="feat-card b reveal">
+          <div class="feat-icon b">📦</div>
+          <div class="feat-title">Stock por Sucursal</div>
+          <div class="feat-desc">Cada local maneja su propio inventario de forma independiente. Alertas de bajo stock, movimientos y ajustes desde el admin.</div>
+        </div>
+        <div class="feat-card y reveal">
+          <div class="feat-icon y">🛵</div>
+          <div class="feat-title">Panel Delivery</div>
+          <div class="feat-desc">Gestión de rutas, asignación de pedidos al repartidor, seguimiento en tiempo real y confirmación de entrega.</div>
+        </div>
+        <div class="feat-card r reveal">
+          <div class="feat-icon r">📊</div>
+          <div class="feat-title">Cierre de Caja</div>
+          <div class="feat-desc">Resumen diario desglosado por método de pago. Efectivo, tarjeta y transferencia. Historial completo por turno y empleado.</div>
+        </div>
+        <div class="feat-card b reveal">
+          <div class="feat-icon b">👥</div>
+          <div class="feat-title">Perfiles de Clientes</div>
+          <div class="feat-desc">Historial de compras, datos de contacto, domicilio para delivery y registro de mascotas para seguimiento personalizado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCURSALES -->
+  <div class="suc-bg" id="sucursales">
+    <div class="section-wrap">
+      <p class="section-eyebrow reveal">Red de locales</p>
+      <h2 class="section-h reveal">3 Sucursales,<br>1 sistema</h2>
+      <p class="section-p reveal">Cada sucursal tiene su propio panel, su propio stock y su propia caja. Desde el admin general todo se visualiza de forma centralizada.</p>
+
+      <div class="suc-grid">
+        <div class="suc-card reveal">
+          <div class="suc-number">01</div>
+          <span class="suc-chip">Sucursal 1</span>
+          <div class="suc-name">Tucán Centro</div>
+          <div class="suc-addr">Calle Principal 1234 · La Plata<br>Lun–Sáb 9:00 – 20:00</div>
+          <div class="suc-features">
+            <div class="suc-feat-row"><span class="suc-dot"></span>Stock independiente</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>POS + cierre de caja</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>Delivery habilitado</div>
+          </div>
+        </div>
+        <div class="suc-card reveal">
+          <div class="suc-number">02</div>
+          <span class="suc-chip">Sucursal 2</span>
+          <div class="suc-name">Tucán Norte</div>
+          <div class="suc-addr">Av. del Norte 5678 · La Plata<br>Lun–Sáb 9:00 – 20:00</div>
+          <div class="suc-features">
+            <div class="suc-feat-row"><span class="suc-dot"></span>Stock independiente</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>POS + cierre de caja</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>Delivery habilitado</div>
+          </div>
+        </div>
+        <div class="suc-card reveal">
+          <div class="suc-number">03</div>
+          <span class="suc-chip">Sucursal 3</span>
+          <div class="suc-name">Tucán Sur</div>
+          <div class="suc-addr">Calle del Sur 9012 · La Plata<br>Lun–Sáb 9:00 – 20:00</div>
+          <div class="suc-features">
+            <div class="suc-feat-row"><span class="suc-dot"></span>Stock independiente</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>POS + cierre de caja</div>
+            <div class="suc-feat-row"><span class="suc-dot"></span>Delivery habilitado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLES -->
+  <div class="roles-bg" id="roles">
+    <div class="section-wrap">
+      <p class="section-eyebrow reveal">Roles y accesos</p>
+      <h2 class="section-h reveal">Cada uno ve<br>lo que necesita</h2>
+      <p class="section-p reveal">Sistema de permisos granular. Sin confusiones, sin accesos de más, sin complicaciones para el equipo.</p>
+
+      <div class="roles-grid">
+        <div class="role-card reveal">
+          <span class="role-icon">👑</span>
+          <div class="role-name">Admin General</div>
+          <div class="role-desc">Acceso total al sistema. Ve las 3 sucursales, todos los productos, usuarios, reportes y configuración global.</div>
+        </div>
+        <div class="role-card reveal">
+          <span class="role-icon">🏪</span>
+          <div class="role-name">Empleado Sucursal</div>
+          <div class="role-desc">Accede y opera exclusivamente en su local. Carga ventas, gestiona stock local y atiende pedidos online.</div>
+        </div>
+        <div class="role-card reveal">
+          <span class="role-icon">💳</span>
+          <div class="role-name">Cajero / POS</div>
+          <div class="role-desc">Panel simplificado de punto de venta. Cobra, aplica descuentos y cierra su propio turno de caja.</div>
+        </div>
+        <div class="role-card reveal">
+          <span class="role-icon">🛵</span>
+          <div class="role-name">Repartidor</div>
+          <div class="role-desc">Panel con sus rutas del día, datos del cliente y botón de confirmación de entrega. Simple y sin distracciones.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="stack-bg">
+    <div class="stack-inner">
+      <p class="stack-eyebrow">Tecnología</p>
+      <h2 class="stack-title">Stack de primer nivel</h2>
+      <p class="stack-desc">El mismo stack probado y en producción. Rápido, escalable y confiable.</p>
+      <div class="stack-pills">
+        <span class="stack-pill">React + Vite</span>
+        <span class="stack-pill">Tailwind CSS</span>
+        <span class="stack-pill">Supabase</span>
+        <span class="stack-pill">Vercel</span>
+        <span class="stack-pill">Row Level Security</span>
+        <span class="stack-pill">Tiempo real</span>
+        <span class="stack-pill">Auth con roles</span>
+        <span class="stack-pill">Mobile ready</span>
+        <span class="stack-pill">SEO optimizado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPUESTA -->
+  <div class="proposal-bg" id="propuesta">
+    <div class="section-wrap">
+      <p class="section-eyebrow reveal">Propuesta de desarrollo</p>
+      <h2 class="section-h reveal">Fases del<br>proyecto</h2>
+      <p class="section-p reveal">Desarrollo iterativo por fases. Cada entrega funciona sola y se va integrando al sistema completo.</p>
+
+      <div class="proposal-grid">
+        <div class="prop-card reveal">
+          <div class="prop-phase">Fase 1</div>
+          <div class="prop-title">Base & E-commerce</div>
+          <ul class="prop-items">
+            <li><span class="prop-check">✓</span>Landing pública con catálogo</li>
+            <li><span class="prop-check">✓</span>Carrito y flujo de compra online</li>
+            <li><span class="prop-check">✓</span>Login de clientes</li>
+            <li><span class="prop-check">✓</span>Panel de productos (admin)</li>
+            <li><span class="prop-check">✓</span>Base de datos Supabase</li>
+          </ul>
+        </div>
+        <div class="prop-card featured reveal">
+          <div class="prop-badge">Recomendado primero</div>
+          <div class="prop-phase">Fase 2</div>
+          <div class="prop-title">Admin + Sucursales</div>
+          <ul class="prop-items">
+            <li><span class="prop-check">✓</span>Panel admin multi-sucursal</li>
+            <li><span class="prop-check">✓</span>Stock independiente por local</li>
+            <li><span class="prop-check">✓</span>Gestión de empleados y roles</li>
+            <li><span class="prop-check">✓</span>Historial de pedidos y clientes</li>
+            <li><span class="prop-check">✓</span>Reportes por sucursal</li>
+          </ul>
+        </div>
+        <div class="prop-card reveal">
+          <div class="prop-phase">Fase 3</div>
+          <div class="prop-title">POS + Delivery</div>
+          <ul class="prop-items">
+            <li><span class="prop-check">✓</span>Punto de venta táctil</li>
+            <li><span class="prop-check">✓</span>Cierre de caja por turno</li>
+            <li><span class="prop-check">✓</span>Panel del repartidor</li>
+            <li><span class="prop-check">✓</span>Asignación y rutas de delivery</li>
+            <li><span class="prop-check">✓</span>Notificaciones en tiempo real</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-bg">
+    <div class="cta-glow"></div>
+    <h2 class="cta-title reveal">¿Listo para<br><span class="highlight">arrancar?</span></h2>
+    <p class="cta-sub reveal">Tucán merece un sistema a la altura de su marca.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative">
+      <a class="btn-yellow" href="mailto:hola@tucan.com.ar">Contactanos</a>
+      <a class="btn-ghost" href="#features">Ver todo el sistema</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>TU</span>CAN Petshop</div>
+    <div class="footer-slogan">Super de mascotas · Sistema de gestión integral</div>
+    <ul class="footer-links">
+      <li><a href="#features">Funciones</a></li>
+      <li><a href="#sucursales">Sucursales</a></li>
+      <li><a href="#roles">Roles</a></li>
+      <li><a href="#propuesta">Propuesta</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Tucán Petshop · Todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.borderBottomColor = window.scrollY > 40
+        ? 'rgba(255,255,255,0.1)'
+        : 'rgba(255,255,255,0.06)';
+    });
+  </script>
+
+</body>
+</html>
